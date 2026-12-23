@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{nombre}</title>
+<meta name="claude:search" content="Web de una página para una barbería de ejemplo: portada ilustrada con un poste de barbero, servicios con precios, horario con aviso de abierto o cerrado, dirección y botón de WhatsApp. Es la pieza principal de una plantilla para negocios locales, junto a la carta NFC, la página de reseñas y las placas imprimibles.">
+<meta name="description" content="Barbería de barrio: cortes clásicos, degradados y afeitado a navaja. Pide cita por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.giro{animation:giro 3s linear infinite}
+@keyframes giro{to{transform:translateY(-120px)}}
+.razor{transform-origin:380px 470px;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:rotate(-4deg) translateY(-6px)}}
+.visita .panel h3{margin-bottom:10px}
+.visita .panel p+.btns{margin-top:18px}
+.contacto a{display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;font-weight:600}
+.contacto a svg{width:22px;height:22px;flex:none;color:var(--acento)}
+.dark .contacto a svg{color:var(--claro)}
+</style>
+</head>
+<body data-page="web">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio" data-n="nombre"></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a class="opc" href="#visitanos">Horario</a>
+      <a class="opc" href="#resenas">Reseñas</a>
+      <a href="precios.html">Carta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero band dark">
+    <div class="wrap">
+      <div>
+        <div class="estado" data-estado></div>
+        <h1 data-n="nombre"></h1>
+        <p class="lema muted" data-n="lema"></p>
+        <div class="btns">
+          <a class="btn pri" data-icon="wa" data-reserva data-wa="Hola {nombre}, quería pedir cita." target="_blank" rel="noopener"><span class="lbl">Pedir cita por WhatsApp</span></a>
+          <a class="btn sec dark-btn" href="#servicios">Ver servicios y precios</a>
+        </div>
+      </div>
+
+      <svg class="ilus" viewBox="0 0 500 600" role="img" aria-label="Ilustración de un poste de barbero junto a una navaja">
+        <defs>
+          <clipPath id="tubo"><rect x="196" y="150" width="108" height="300" rx="6"/></clipPath>
+          <linearGradient id="cromo" x1="0" x2="1">
+            <stop offset="0" stop-color="#8c8f96"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".7" stop-color="#b9bcc2"/><stop offset="1" stop-color="#6e7178"/>
+          </linearGradient>
+          <linearGradient id="vidrio" x1="0" x2="1">
+            <stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>
+          </linearGradient>
+          <linearGradient id="acero" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#9aa0a8"/>
+          </linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".45" r=".55">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Fondo: halo de luz y pared -->
+        <circle cx="250" cy="290" r="240" fill="url(#halo)"/>
+        <circle cx="250" cy="290" r="200" fill="#ffffff" fill-opacity=".05"/>
+        <!-- Sombra en el suelo -->
+        <ellipse cx="262" cy="548" rx="150" ry="16" fill="#000" fill-opacity=".28"/>
+
+        <!-- Soporte de pared -->
+        <rect x="300" y="282" width="70" height="14" rx="7" fill="url(#cromo)"/>
+        <rect x="364" y="262" width="14" height="54" rx="7" fill="#6e7178"/>
+
+        <!-- Remate superior -->
+        <path d="M190 150h120v-16a60 34 0 0 0-120 0Z" fill="url(#cromo)"/>
+        <circle cx="250" cy="92" r="16" fill="url(#cromo)"/>
+        <rect x="244" y="104" width="12" height="10" fill="#8c8f96"/>
+        <rect x="184" y="146" width="132" height="12" rx="6" fill="url(#cromo)"/>
+
+        <!-- Tubo con franjas animadas -->
+        <rect x="196" y="150" width="108" height="300" fill="#ffffff"/>
+        <g clip-path="url(#tubo)">
+          <g class="giro">
+            <g transform="skewY(-28) translate(0 130)">
+              <rect x="150" y="-120" width="200" height="30" fill="#c8102e"/><rect x="150" y="-60" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="0" width="200" height="30" fill="#c8102e"/><rect x="150" y="60" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="120" width="200" height="30" fill="#c8102e"/><rect x="150" y="180" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="240" width="200" height="30" fill="#c8102e"/><rect x="150" y="300" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="360" width="200" height="30" fill="#c8102e"/><rect x="150" y="420" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="480" width="200" height="30" fill="#c8102e"/><rect x="150" y="540" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="600" width="200" height="30" fill="#c8102e"/><rect x="150" y="660" width="200" height="30" fill="#1f45b5"/>
+              <rect x="150" y="720" width="200" height="30" fill="#c8102e"/>
+            </g>
+          </g>
+          <rect x="196" y="150" width="108" height="300" fill="url(#vidrio)"/>
+          <rect x="212" y="160" width="10" height="280" rx="5" fill="#fff" fill-opacity=".45"/>
+        </g>
+
+        <!-- Remate inferior -->
+        <rect x="184" y="442" width="132" height="12" rx="6" fill="url(#cromo)"/>
+        <path d="M190 454h120v10a60 30 0 0 1-120 0Z" fill="url(#cromo)"/>
+        <circle cx="250" cy="512" r="12" fill="url(#cromo)"/>
+
+        <!-- Navaja -->
+        <g class="razor">
+          <g transform="rotate(-32 380 470)">
+            <!-- mango -->
+            <path d="M300 462h150a14 14 0 0 1 0 28H300a14 14 0 0 1 0-28Z" fill="#14090b"/>
+            <path d="M300 462h150a14 14 0 0 1 14 9H292a14 14 0 0 1 8-9Z" fill="#ffffff" fill-opacity=".14"/>
+            <circle cx="452" cy="476" r="5" fill="url(#cromo)"/>
+            <!-- hoja -->
+            <path d="M300 470c-10-4-70-6-112 0-8 1-10 8-4 12 24 14 82 16 116 10Z" fill="url(#acero)"/>
+            <path d="M188 470c42-6 102-4 112 0l-2 4c-30-4-80-5-110 1Z" fill="#ffffff"/>
+            <circle cx="304" cy="476" r="6" fill="url(#cromo)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="servicios" class="band">
+    <div class="wrap">
+      <h2>Servicios y precios</h2>
+      <p class="muted" style="margin-top:12px">Precios con IVA incluido. Toca la carta en el local con tu móvil para verla siempre actualizada.</p>
+      <div class="cats" data-servicios></div>
+    </div>
+  </section>
+
+  <section id="visitanos" class="band visita" style="padding-top:0">
+    <div class="wrap">
+      <h2>Visítanos</h2>
+      <div class="info">
+        <div class="panel">
+          <h3>Horario</h3>
+          <table class="horario"><tbody data-horario></tbody></table>
+        </div>
+        <div class="panel">
+          <h3>Dónde estamos</h3>
+          <p data-n="direccion"></p>
+          <div class="btns"><a class="btn pri" data-icon="pin" data-href="mapsUrl" target="_blank" rel="noopener">Cómo llegar</a></div>
+        </div>
+        <div class="panel contacto">
+          <h3>Contacto</h3>
+          <a data-icon="wa" data-wa="Hola {nombre}, tengo una pregunta." target="_blank" rel="noopener">WhatsApp</a>
+          <a data-icon="tel" data-href="tel"><span data-n="telefono"></span></a>
+          <a data-icon="ig" data-href="ig" data-ig target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resenas" class="band dark resena-band">
+    <div class="wrap">
+      <div>
+        <h2>¿Te ha gustado el corte?</h2>
+        <p class="muted" style="margin-top:12px;max-width:52ch">Tu reseña en Google ayuda a que más vecinos nos encuentren. Son 30 segundos.</p>
+      </div>
+      <a class="btn pri" data-icon="star" href="resena.html">Escribir una reseña</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band dark" style="padding-block:28px;border-top:1px solid rgb(255 255 255 / .1)">
+  <div class="wrap">
+    <span>© <span data-n="nombre"></span> · <span data-n="ciudad"></span></span>
+    <nav aria-label="Piezas del pack"><a href="precios.html">Carta NFC</a><a href="resena.html">Reseñas</a></nav>
+    <span class="ejemplo">Web de demostración: negocio y datos ficticios.</span>
+  </div>
+</footer>
+
+<a class="wa-fab" data-icon="wa" data-wa="Hola {nombre}, quería pedir cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
+
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

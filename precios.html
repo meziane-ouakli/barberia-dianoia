@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta · {nombre}</title>
+<meta name="claude:search" content="Carta de precios de una barbería de ejemplo, pensada para abrirse al acercar el móvil a una placa NFC. Muestra cortes, barba, combos y extras con duración y precio; el cliente marca servicios y pide cita por WhatsApp con el mensaje ya escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.cab{padding-bottom:clamp(28px,5vw,48px)}
+.cab .wrap{display:flex;flex-direction:column;gap:14px}
+.cab .estado{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font-size:15px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--claro) 10%,transparent)}
+.cab a.volver{font-size:15px;text-decoration:none;opacity:.8}
+.carta{padding-bottom:140px}
+.carta .cats{margin-top:0}
+button.item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;width:100%;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px;min-height:64px}
+button.item:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+button.item .check{grid-row:span 2;align-self:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;transition:background .15s}
+button.item .check svg{width:14px;height:14px;opacity:0;color:#fff}
+button.item[aria-pressed=true]{background:color-mix(in srgb,var(--acento) 8%,transparent)}
+button.item[aria-pressed=true] .check{background:var(--acento);border-color:var(--acento)}
+button.item[aria-pressed=true] .check svg{opacity:1}
+.cesta{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:14px max(16px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-bottom,0px));background:var(--base);color:var(--claro);box-shadow:0 -10px 30px rgb(0 0 0 / .2);transform:translateY(110%);transition:transform .25s ease}
+.cesta.on{transform:none}
+.cesta .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cesta b{font:400 26px/1 var(--serif)}
+.pista{font-size:14px;margin-bottom:24px}
+</style>
+</head>
+<body data-page="carta">
+
+<header class="band dark cab">
+  <div class="wrap">
+    <a class="volver" href="index.html">← <span data-n="nombre"></span></a>
+    <h1>Nuestra carta</h1>
+    <div class="estado" data-estado></div>
+  </div>
+</header>
+
+<main class="band carta">
+  <div class="wrap">
+    <p class="pista muted">Marca lo que quieres hacerte para ver el total y pide tu cita.</p>
+    <div class="cats" data-servicios data-reservable></div>
+    <p class="ejemplo muted" style="margin-top:32px">Carta de demostración: negocio y precios ficticios.</p>
+  </div>
+</main>
+
+<div class="cesta" id="cesta" aria-live="polite">
+  <div class="wrap">
+    <div><b id="total">0 €</b> <span id="resumen" class="small"></span></div>
+    <a class="btn pri" id="pedir" data-icon="wa" data-reserva="Reservar" target="_blank" rel="noopener"><span class="lbl">Pedir cita</span></a>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const { N, $, $$, euro, wa } = window.PACK;
+  const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  let servicios = [];
+  const elegidos = new Set();
+
+  function actualizar() {
+    const sel = servicios.filter((s) => elegidos.has(s.servicio));
+    const total = sel.reduce((t, s) => t + s.precio, 0);
+    const mins = sel.reduce((t, s) => t + (s.minutos || 0), 0);
+    $("#cesta").classList.toggle("on", sel.length > 0);
+    $("#total").textContent = euro(total);
+    $("#resumen").textContent = `${sel.length} ${sel.length === 1 ? "servicio" : "servicios"}${mins ? " · " + mins + " min" : ""}`;
+    $("#pedir").href = N.reservaUrl || wa(`Hola ${N.nombre}, quería pedir cita para: ${sel.map((s) => s.servicio).join(", ")} (${euro(total)}). ¿Qué hueco tenéis?`);
+  }
+
+  window.PACK.listo.then((lista) => {
+    servicios = lista || [];
+    $$("button.item").forEach((b) => {
+      b.setAttribute("aria-pressed", "false");
+      b.insertAdjacentHTML("afterbegin", `<span class="check">${tick}</span>`);
+      b.addEventListener("click", () => {
+        const k = b.dataset.serv, on = !elegidos.has(k);
+        on ? elegidos.add(k) : elegidos.delete(k);
+        b.setAttribute("aria-pressed", String(on));
+        actualizar();
+      });
+    });
+  });
+}
+</script>
+</body>
+</html>
